@@ -1,4 +1,3 @@
-
 #ifndef TABS_H
 #define TABS_H
 
@@ -8,7 +7,7 @@
 
 typedef struct BrowserTab
 {
-    int tab_id;
+    int tab_id;                       /* One-based ID, stable while open. */
     char tab_title[TITLE_LENGTH];
     BrowserHistory history;
 } BrowserTab;
@@ -16,33 +15,37 @@ typedef struct BrowserTab
 typedef struct TabManager
 {
     BrowserTab tabs[MAX_TABS];
-    int active_tab;
+    int active_tab;                   /* Zero-based array index, or -1. */
     int tab_count;
 } TabManager;
 
-/* Initialize tab manager */
+/* Initialize tab manager. */
 void tabs_init(TabManager *manager);
 
-/* Create a new tab */
+/* Create a new active tab. Return 1 on success, 0 on failure. */
 int tabs_create(TabManager *manager);
 
-/* Switch active tab */
+/* Switch to or close a tab by its displayed ID. Return 1 on success. */
 int tabs_switch(TabManager *manager, int tab_id);
-
-/* Close a tab */
 int tabs_close(TabManager *manager, int tab_id);
 
-/* Get active tab */
+/* Get active tab (NULL if no tabs are open). */
 BrowserTab *tabs_get_active(TabManager *manager);
 
-/* Display all tabs */
+/* Convenience access to the active tab's history. */
+BrowserHistory *tabs_get_active_history(TabManager *manager);
+
+/* Display all tabs. */
 void tabs_display(TabManager *manager);
 
-/* Search history across tabs */
-void tabs_search_history(TabManager *manager,
-                         const char *keyword);
+/* Search history across tabs by a case-sensitive title or URL substring. */
+void tabs_search_history(TabManager *manager, const char *keyword);
 
-/* Free all tab histories */
+/* Delete the first matching URL from a selected tab via the history module. */
+int tabs_delete_history_entry(TabManager *manager, int tab_id,
+                              const char *url);
+
+/* Free all tab histories. */
 void tabs_free(TabManager *manager);
 
 #endif
