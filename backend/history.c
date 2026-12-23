@@ -25,11 +25,11 @@ static HistoryNode *create_node(const char *url,
         return NULL;
     }
 
-    strncpy(node->url, url, URL_SIZE - 1);
-    node->url[URL_SIZE - 1] = '\0';
+    strncpy(node->url, url, URL_LENGTH - 1);
+    node->url[URL_LENGTH - 1] = '\0';
 
-    strncpy(node->title, title, TITLE_SIZE - 1);
-    node->title[TITLE_SIZE - 1] = '\0';
+    strncpy(node->title, title, TITLE_LENGTH - 1);
+    node->title[TITLE_LENGTH - 1] = '\0';
 
     node->prev = NULL;
     node->next = NULL;
@@ -60,23 +60,29 @@ static void clear_forward_history(BrowserHistory *history)
 }
 
 /* Visit a new webpage */
-int history_visit(BrowserHistory *history,
-                  const char *url,
-                  const char *title)
+void history_visit(BrowserHistory *history,
+                   const char *title,
+                   const char *url)
 {
     HistoryNode *node;
+
+    if (history == NULL || title == NULL || url == NULL)
+    {
+        printf("Invalid history visit.\n");
+        return;
+    }
 
     node = create_node(url, title);
 
     if (node == NULL)
-        return 0;
+        return;
 
     /* First webpage */
     if (history->current == NULL)
     {
         history->head = node;
         history->current = node;
-        return 1;
+        return;
     }
 
     /* Remove forward history */
@@ -88,8 +94,6 @@ int history_visit(BrowserHistory *history,
     history->current->next = node;
 
     history->current = node;
-
-    return 1;
 }
 
 /* Navigate backward */
@@ -120,22 +124,51 @@ int history_forward(BrowserHistory *history)
     return 1;
 }
 
-/* Get current webpage URL */
-const char *history_current_url(BrowserHistory *history)
+/* Delete a history entry */
+int history_delete(BrowserHistory *history,
+                   const char *url)
 {
-    if (history->current == NULL)
-        return NULL;
+    HistoryNode *node;
 
-    return history->current->url;
+    if (history == NULL || url == NULL)
+        return 0;
+
+    node = history->head;
+
+    while (node != NULL && strcmp(node->url, url) != 0)
+        node = node->next;
+
+    if (node == NULL)
+        return 0;
+
+    if (node->prev != NULL)
+        node->prev->next = node->next;
+    else
+        history->head = node->next;
+
+    if (node->next != NULL)
+        node->next->prev = node->prev;
+
+    if (history->current == node)
+    {
+        if (node->next != NULL)
+            history->current = node->next;
+        else
+            history->current = node->prev;
+    }
+
+    free(node);
+
+    return 1;
 }
 
-/* Get current webpage title */
-const char *history_current_title(BrowserHistory *history)
+/* Get current webpage */
+HistoryNode *history_current(BrowserHistory *history)
 {
-    if (history->current == NULL)
+    if (history == NULL)
         return NULL;
 
-    return history->current->title;
+    return history->current;
 }
 
 /* Display complete browsing history */
