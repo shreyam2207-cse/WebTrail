@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebTrail | Browser Simulator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">W</div>
+            <div>
+                <h1>WebTrail</h1>
+                <p>Browser History & Navigation Simulator</p>
+            </div>
+        </div>
+
+        <span class="status">C Data Structures Project</span>
+    </header>
+
+    <main class="container">
+
+        <!-- Browser Navigation -->
+        <section class="browser-card">
+
+            <div class="section-heading">
+                <h2>Browser Navigation</h2>
+                <p>Explore your simulated browsing experience</p>
+            </div>
+
+            <form action="/action" method="POST">
+
+                <div class="navigation-bar">
+
+                    <button type="submit" name="action" value="back"
+                            class="nav-button" title="Go Back">
+                        &#8592;
+                    </button>
+
+                    <button type="submit" name="action" value="forward"
+                            class="nav-button" title="Go Forward">
+                        &#8594;
+                    </button>
+
+                    <input type="text" name="url"
+                           class="address-bar"
+                           placeholder="Enter website URL...">
+
+                    <button type="submit" name="action" value="visit"
+                            class="visit-button">
+                        Visit Website
+                    </button>
+
+                </div>
+
+                <label for="title">Website Title</label>
+
+                <input type="text" id="title" name="title"
+                       class="title-input"
+                       placeholder="Enter website name...">
+
+            </form>
+
+        </section>
+
+        <!-- Tab Management -->
+        <section class="browser-card">
+
+            <div class="section-heading">
+                <h2>Tab Management</h2>
+                <p>Manage your browsing sessions</p>
+            </div>
+
+            <form action="/action" method="POST" class="tab-actions">
+
+                <button type="submit" name="action" value="newtab"
+                        class="primary-button">
+                    + New Tab
+                </button>
+
+                <button type="submit" name="action" value="switchtab"
+                        class="secondary-button">
+                    Switch Tab
+                </button>
+
+                <button type="submit" name="action" value="closetab"
+                        class="secondary-button">
+                    Close Tab
+                </button>
+
+            </form>
+
+            <div class="tab-display">
+                <p>Active Tab</p>
+                <h3>Tab information will appear here</h3>
+            </div>
+
+        </section>
+
+        <!-- Current Website -->
+        <section class="browser-card current-page">
+
+            <div class="section-heading">
+                <h2>Current Website</h2>
+                <p>Your currently selected simulated webpage</p>
+            </div>
+
+            <div class="website-display">
+
+                <div class="website-icon">&#127760;</div>
+
+                <div>
+                    <h3>Welcome to WebTrail</h3>
+                    <p>Your current website title will appear here.</p>
+                    <p class="website-url">Website URL will appear here</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Browsing History -->
+        <section class="browser-card">
+
+            <div class="section-heading">
+                <h2>Browsing History</h2>
+                <p>View the websites visited in your session</p>
+            </div>
+
+            <form action="/action" method="POST" class="history-search">
+
+                <input type="text" name="keyword"
+                       placeholder="Search browsing history...">
+
+                <button type="submit" name="action" value="search"
+                        class="primary-button">
+                    Search
+                </button>
+
+            </form>
+
+            <div class="history-list">
+
+                <div class="history-placeholder">
+                    <div class="history-icon">&#128337;</div>
+                    <h3>No history displayed yet</h3>
+                    <p>Visit a website to start building your browsing history.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WebTrail | Built with C, Data Structures, HTML & CSS</p>
+        <p>Educational Browser Navigation Simulator</p>
+    </footer>
+
+</body>
+</html>
