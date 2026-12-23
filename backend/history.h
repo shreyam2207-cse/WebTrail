@@ -1,4 +1,3 @@
-
 #ifndef HISTORY_H
 #define HISTORY_H
 
@@ -12,6 +11,7 @@ typedef struct HistoryNode
 
     struct HistoryNode *prev;
     struct HistoryNode *next;
+
 } HistoryNode;
 
 typedef struct BrowserHistory
